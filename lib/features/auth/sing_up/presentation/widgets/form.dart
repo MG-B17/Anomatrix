@@ -37,9 +37,9 @@ class SingUpForm extends StatelessWidget {
                     prefixIcon: Icons.person_2_outlined,
                     hintText: AppStrings.userName,
                     keyBoardType: TextInputType.name,
-                    validator: (input) {
+                    validator: (value) {
                       return AppValidator.validate(
-                        input: input!,
+                        input: value!,
                         type: ValidationType.username,
                       );
                     },
@@ -75,10 +75,11 @@ class SingUpForm extends StatelessWidget {
                     controller: _confirmPasswordController,
                     hintText: AppStrings.confirmPassword,
                     keyBoardType: TextInputType.visiblePassword,
-                    validator: (input) {
+                    validator: (value) {
                       return AppValidator.validate(
-                        input: input!,
+                        input: value!,
                         type: ValidationType.confirmpassword,
+                      otherValue: _passwordController.text
                       );
                     },
                   ),

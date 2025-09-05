@@ -1,5 +1,9 @@
 class AppValidator {
-  static String? validate({required String input, required ValidationType type}) {
+  static String? validate({
+    required String input,
+    required ValidationType type,
+    String? otherValue, // هنا بنستقبل القيمة اللي نقارن بيها
+  }) {
     if (input.trim().isEmpty) {
       return "This field is required";
     }
@@ -7,7 +11,7 @@ class AppValidator {
     switch (type) {
       case ValidationType.email:
         final bool emailValid = RegExp(
-          r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+",
+          r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]+$",
         ).hasMatch(input);
 
         if (!emailValid) {
@@ -31,21 +35,20 @@ class AppValidator {
         break;
 
       case ValidationType.username:
-        if(input == null || input.isEmpty ){
-          return "Username is required";
-        }
-        break;
-      case ValidationType.confirmpassword:
-        if(input == null || input.isEmpty ){
-          return "Username is required";
-        }
-        if (input != ValidationType.password) {
-          return 'Password does not match' ;
+        if (input.length < 3) {
+          return "Username must be at least 3 characters long";
         }
         break;
 
+      case ValidationType.confirmpassword:
+        if (otherValue == null || input != otherValue) {
+          return "Passwords do not match";
+        }
+        break;
     }
+
     return null;
   }
 }
+
 enum ValidationType { email, password, username, confirmpassword }

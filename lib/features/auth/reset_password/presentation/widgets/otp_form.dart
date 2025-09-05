@@ -1,3 +1,5 @@
+import 'package:anomatrix/features/auth/reset_password/presentation/screens/create_new_password.dart';
+import 'package:anomatrix/features/auth/reset_password/presentation/screens/reset_password.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -31,7 +33,15 @@ class OtpForm extends StatelessWidget {
             ),
             OtpWidget(),
             CustomButton(
-                onTap: (){},
+                onTap: (){
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => CreateNewPassword(),
+                      ),
+                    );
+
+                },
                 buttonText: AppStrings.send,
                 width: double.infinity
             )

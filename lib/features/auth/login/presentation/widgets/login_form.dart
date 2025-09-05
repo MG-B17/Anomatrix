@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:anomatrix/core/utils/color/color_manager.dart';
 import 'package:anomatrix/core/utils/widgets/custom_text_button.dart';
 import 'package:anomatrix/features/auth/reset_password/presentation/screens/otp.dart';
+import 'package:anomatrix/features/auth/reset_password/presentation/screens/reset_password.dart';
 import 'package:anomatrix/features/auth/sing_up/presentation/screen/sing_up.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -66,15 +67,17 @@ class LoginForm extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       CustomTextButton(textColor: ColorManager.greyColor, text: AppStrings.forgetPassword,textSize: 13.sp ,onTap: (){
-                        PushNavigation().navigation(context: context, screen: Otp());
+                        PushNavigation().navigation(context: context, screen: ResetPassword());
                       }),
+
                     ],
                   ),
+
                   SizedBox(
-                    height: 30.h,
+                    height: 10.h,
                   ),
                   CustomButton(
-                    width: 133.w,
+                    width: 250.w,
                     onTap: () {
                       if (_formKey.currentState!.validate()) {
                         log(AppStrings.orLoginWith);
@@ -89,14 +92,16 @@ class LoginForm extends StatelessWidget {
                     buttonText: AppStrings.login,
                   ),
                   SizedBox(
-                    height: 30.h,
+                    height: 10.h,
                   ),
+
                   AppTextSpan(text:AppStrings.doesNotHaveAccount, boldText:AppStrings.signUp, onTap:(){
                     PushNavigation().navigation(context: context, screen: SingUp());
                   }),
                   SizedBox(
-                    height: 50.h,
-                  )
+                    height: 90.h,
+                  ),
+
                  ],
               ),
             ),

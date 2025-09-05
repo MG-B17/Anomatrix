@@ -1,7 +1,11 @@
 import 'package:anomatrix/config/theme/app_theme.dart';
+import 'package:anomatrix/features/auth/reset_password/presentation/screens/congrats_screen.dart';
+import 'package:anomatrix/features/auth/reset_password/presentation/screens/reset_password.dart';
 import 'package:anomatrix/features/onboarding/onboarding.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import 'features/auth/login/presentation/screen/login.dart';
 
 class Anomatrix extends StatelessWidget {
   const Anomatrix({super.key});

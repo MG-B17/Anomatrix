@@ -15,6 +15,7 @@ class AppStrings {
   ];
 
   static const String next = "Next";
+  static const String reset = "Reset";
 
   static const String back ="Back";
 
@@ -44,7 +45,7 @@ class AppStrings {
 
   static const String newPassword = "New Password";
 
-  static const String congratulations ="Congratulations";
+  static const String passwordchanged ="Password Changed";
 
   static const String hint ='****';
 
