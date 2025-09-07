@@ -101,4 +101,20 @@ class AppStrings {
 
   static const String criticalEvents ="Critical\nEvents";
 
+  static const String applicationFeatures="Application Features";
+
+  static const String addCamera ="Add Camera";
+
+  static const String fullVideoDetection="Full Video Detection ";
+
+  static const String notifications = "Notifications";
+
+  static const String teamManagement ="Team Management";
+
+  static const String aboutAndHelp ="About & Help ";
+
+  static const String logout ="Log out";
+
+  static const String companyAndRegion="Company / Region";
+
 }

@@ -10,21 +10,24 @@ class DisPlayCamera extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: (){
-        PushNavigation().navigation(context: context, screen:CameraDetails());
-      },
-      child: Container(
-        width: double.infinity,
-        height:190.h,
-        decoration: BoxDecoration(
-            color: ColorManager.greyColor,
-            borderRadius: BorderRadius.circular(10.r)
-        ),
-        child:Icon(
-          Icons.camera_alt_outlined,
-          size: 100.sp,
-          color: ColorManager.secondaryColor,
+    return Padding(
+      padding:EdgeInsets.symmetric(vertical: 10.h,horizontal: 16.w),
+      child: InkWell(
+        onTap: (){
+          PushNavigation().navigation(context: context, screen:CameraDetails());
+        },
+        child: Container(
+          width: double.infinity,
+          height:190.h,
+          decoration: BoxDecoration(
+              color: ColorManager.greyColor,
+              borderRadius: BorderRadius.circular(10.r)
+          ),
+          child:Icon(
+            Icons.camera_alt_outlined,
+            size: 100.sp,
+            color: ColorManager.secondaryColor,
+          ),
         ),
       ),
     );

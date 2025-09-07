@@ -12,15 +12,6 @@ class ColorManager {
 
   static const Color errorColor = Color.fromRGBO(255, 112, 67, 1);
 
-  static const LinearGradient buttonGradient = LinearGradient(
-    colors: [
-      Color(0xFF11DDF0),
-      Color(0xFF275DB3),
-    ],
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-  );
-
   static const Color containerColor=Color.fromRGBO(28,36, 68,1) ;
 
   static const Color selectedContainerColor=Color.fromRGBO(38,55,124,1) ;
@@ -32,5 +23,7 @@ class ColorManager {
   static const Color strokeContainerColor =Color.fromRGBO(45, 103, 250, 1);
 
   static const Color green =Colors.green;
+
+  static const Color drawerBackgroundColor =Color.fromRGBO(12,12, 24,1);
 
 }

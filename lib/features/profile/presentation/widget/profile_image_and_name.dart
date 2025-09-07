@@ -8,37 +8,34 @@ class ProfileImageAndName extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Container(
-          width:180.w ,
-          height:179.h,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
+    return SizedBox(
+      width:180.w ,
+      height:179.h,
+      child: Stack(
+        alignment: AlignmentDirectional.bottomEnd,
+        children: [
+          Container(
+            width:180.w ,
+            height:179.h,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+            ),
+            clipBehavior: Clip.antiAliasWithSaveLayer,
+            child: Image.network(
+              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCIyTZVXyb90oYHRiiX6YkNUc0CnzGwWjI3Q&s",
+              fit: BoxFit.cover,
+            ),
           ),
-          clipBehavior: Clip.antiAliasWithSaveLayer,
-          child: Image.network(
-            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCIyTZVXyb90oYHRiiX6YkNUc0CnzGwWjI3Q&s",
-            fit: BoxFit.cover,
-          ),
-        ),
-        Text(
-          "Menna Galal",
-          style: TextStyle(
+          Padding(
+            padding:EdgeInsets.symmetric(vertical: 10.h,horizontal: 10.w),
+            child: Icon(
+              Icons.camera_alt_outlined,
               color: ColorManager.textColor,
-              fontSize: 20.sp,
-              fontWeight: FontWeight.bold
-          ),
-        ),
-        Text(
-          "menna17@gmail.com",
-          style: TextStyle(
-              color: ColorManager.greyColor,
-              fontSize: 15.sp
-          ),
-        ),
-      ],
+              size:37.sp,
+            ),
+          )
+        ],
+      ),
     );
   }
 }

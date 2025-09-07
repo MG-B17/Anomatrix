@@ -10,27 +10,33 @@ class DashBoard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          AppStrings.dashboard,
-          style: TextStyle(
-              color: ColorManager.textColor,
-              fontWeight: FontWeight.bold,
-              fontSize: 18.sp
-          ),
-        ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return SliverPadding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      sliver: SliverToBoxAdapter(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 5.h,
           children: [
-            DasBoardWidget(percent: "12%", number:"12", tittle:AppStrings.totalAlert),
-            DasBoardWidget(percent: "12%", number:"12", tittle:AppStrings.activeCamera),
-            DasBoardWidget(percent: "12%", number:"12", tittle:AppStrings.criticalEvents),
+            Text(
+              AppStrings.dashboard,
+              style: TextStyle(
+                  color: ColorManager.textColor,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18.sp
+              ),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                DasBoardWidget(percent: "12%", number:"12", tittle:AppStrings.totalAlert),
+                DasBoardWidget(percent: "12%", number:"12", tittle:AppStrings.activeCamera),
+                DasBoardWidget(percent: "12%", number:"12", tittle:AppStrings.criticalEvents),
 
+              ],
+            ),
           ],
         ),
-      ],
+      ),
     );
   }
 }

@@ -5,6 +5,7 @@ import 'package:anomatrix/core/utils/widgets/custom_text_button.dart';
 import 'package:anomatrix/features/auth/reset_password/presentation/screens/otp.dart';
 import 'package:anomatrix/features/auth/reset_password/presentation/screens/reset_password.dart';
 import 'package:anomatrix/features/auth/sing_up/presentation/screen/sing_up.dart';
+import 'package:anomatrix/features/home/presentation/home.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -84,7 +85,7 @@ class LoginForm extends StatelessWidget {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => Login(),
+                            builder: (context) => Home(),
                           ),
                         );
                       }
