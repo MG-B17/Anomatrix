@@ -1,0 +1,32 @@
+import 'package:anomatrix/config/navigation/navigation.dart';
+import 'package:anomatrix/features/camera_details/presentation/screen/camera_details.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../core/utils/color/color_manager.dart';
+
+class DisPlayCamera extends StatelessWidget {
+  const DisPlayCamera({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: (){
+        PushNavigation().navigation(context: context, screen:CameraDetails());
+      },
+      child: Container(
+        width: double.infinity,
+        height:190.h,
+        decoration: BoxDecoration(
+            color: ColorManager.greyColor,
+            borderRadius: BorderRadius.circular(10.r)
+        ),
+        child:Icon(
+          Icons.camera_alt_outlined,
+          size: 100.sp,
+          color: ColorManager.secondaryColor,
+        ),
+      ),
+    );
+  }
+}

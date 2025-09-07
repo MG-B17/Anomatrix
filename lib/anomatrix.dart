@@ -1,5 +1,6 @@
 import 'package:anomatrix/config/theme/app_theme.dart';
-import 'package:anomatrix/features/onboarding/onboarding.dart';
+import 'package:anomatrix/features/camera_details/presentation/screen/camera_details.dart';
+import 'package:anomatrix/features/home/presentation/home.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -16,7 +17,7 @@ class Anomatrix extends StatelessWidget {
         return MaterialApp(
           theme: appTheme,
             debugShowCheckedModeBanner: false,
-            home: Onboarding()
+            home: Home()
         );
         },
     );

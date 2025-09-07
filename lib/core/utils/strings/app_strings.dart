@@ -15,6 +15,7 @@ class AppStrings {
   ];
 
   static const String next = "Next";
+  static const String reset = "Reset";
 
   static const String back ="Back";
 
@@ -44,7 +45,7 @@ class AppStrings {
 
   static const String newPassword = "New Password";
 
-  static const String congratulations ="Congratulations";
+  static const String passwordchanged ="Password Changed";
 
   static const String hint ='****';
 
@@ -70,6 +71,34 @@ class AppStrings {
 
   static const String phoneNumber ="Phone Number";
 
+  static const String cameraDetails="Camera Details";
 
+  static const String type ="Type";
+
+  static const String location ="Location";
+
+  static const String state ="State";
+
+  static const String quickAction ="Quik Action";
+
+  static const String confirmResponse ="Confirm Response";
+
+  static const String callSupport = "Call Support";
+
+  static const String dispatchPatrol="Dispatch Patrol";
+
+  static const String addNote ="add Note";
+
+  static const String dashboard ="Dashboard";
+
+  static const String cameraStatus ="Camera Status ";
+
+  static const String liveCamera ="Live Cameras ";
+
+  static const String totalAlert ="Total\nAlerts";
+
+  static const String activeCamera ="Active\nCamera";
+
+  static const String criticalEvents ="Critical\nEvents";
 
 }

@@ -5,12 +5,13 @@ import '../color/color_manager.dart';
 import '../strings/app_strings.dart';
 
 class ScreenTittleWithArrowBack extends StatelessWidget {
-  const ScreenTittleWithArrowBack({super.key});
+  const ScreenTittleWithArrowBack({super.key, required this.tittle});
+  final String tittle ;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding:EdgeInsets.only(top: 18.h,left: 16.w),
+      padding:EdgeInsets.only(top: 20.h,left: 10.w),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -25,10 +26,10 @@ class ScreenTittleWithArrowBack extends StatelessWidget {
               )
           ),
           Text(
-            AppStrings.otp,
+            tittle,
             style: TextStyle(
               color: ColorManager.styleTextColor,
-              fontSize: 32.sp,
+              fontSize: 25.sp,
             ),
           ),
         ],
