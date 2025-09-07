@@ -1,3 +1,5 @@
+import 'package:anomatrix/config/navigation/navigation.dart';
+import 'package:anomatrix/features/full_video_detection/presentation/screen/full_video_detection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -23,7 +25,13 @@ class AppFeatures extends StatelessWidget {
         ),
         AppFeatureWidget(icon: "assets/images/logo.png", featureName:AppStrings.dashboard,onTap:(){},),
         AppFeatureWidget(icon: "assets/images/logo.png", featureName:AppStrings.addCamera,onTap:(){}),
-        AppFeatureWidget(icon: "assets/images/logo.png", featureName:AppStrings.fullVideoDetection,onTap:(){}),
+        AppFeatureWidget(
+            icon: "assets/images/logo.png",
+            featureName:AppStrings.fullVideoDetection,
+            onTap:(){
+              PushNavigation().navigation(context: context, screen: FullVideoDetection());
+            },
+        ),
         AppFeatureWidget(icon: "assets/images/logo.png", featureName:AppStrings.notifications,onTap:(){}),
         AppFeatureWidget(icon: "assets/images/logo.png", featureName:AppStrings.teamManagement,onTap:(){}),
         AppFeatureWidget(icon: "assets/images/logo.png", featureName:AppStrings.aboutAndHelp,onTap:(){}),

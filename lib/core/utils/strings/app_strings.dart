@@ -117,4 +117,12 @@ class AppStrings {
 
   static const String companyAndRegion="Company / Region";
 
+  static const String uploadVideo ="Upload Video";
+
+  static const String browserToUpload ="Browser to upload";
+
+  static const String fileType ="MP4,MON,AVI,MKV,FLV,WMV";
+
+  static const String results  ="Results";
+
 }
