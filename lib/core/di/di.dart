@@ -1,5 +1,27 @@
+import 'package:anomatrix/core/network/network_info.dart';
+import 'package:anomatrix/features/auth/login/data/login_remote_data/login_remote_data.dart';
+import 'package:anomatrix/features/auth/login/data/repo_impl/login_repo_impl.dart';
+import 'package:anomatrix/features/auth/login/domain/repo/login_repo.dart';
+import 'package:anomatrix/features/auth/login/domain/usecase/login_use_case.dart';
+import 'package:anomatrix/features/auth/login/presentation/controller/cubit.dart';
 import 'package:get_it/get_it.dart';
+import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 
 final sl = GetIt.instance;
 
-Future<void> init()async{}
+Future<void> init()async{
+  //cubit
+  sl.registerLazySingleton<LoginCubit>(()=>LoginCubit(loginUseCase: sl()));
+
+  //useCases
+  sl.registerLazySingleton<LoginUseCase>(()=>LoginUseCase(loginRepo: sl()));
+
+  //repos
+  sl.registerLazySingleton<LoginRepo>(()=>LoginRepoImpl(networkInfo: sl(), loginRemoteData: LoginRemoteData()));
+
+  //remote Data
+  sl.registerLazySingleton<LoginRemoteData>(()=>LoginRemoteData());
+
+  //network
+  sl.registerLazySingleton<NetworkInfo>(()=>NetworkInfoImpl(internetConnection: InternetConnection()));
+}
