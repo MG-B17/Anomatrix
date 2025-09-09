@@ -6,4 +6,7 @@ class LoadingLogin extends LoginStates{}
 
 class LoginSuccessful extends LoginStates{}
 
-class LoginFail extends LoginStates{}
+class LoginFail extends LoginStates{
+  final String errorMessage;
+  LoginFail({required this.errorMessage});
+}

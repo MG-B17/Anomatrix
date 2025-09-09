@@ -1,4 +1,5 @@
 
+import 'package:anomatrix/core/errors/exception/exception.dart';
 import 'package:anomatrix/core/helper/dio_helper/api_end_ponit.dart';
 import 'package:dio/dio.dart';
 
@@ -9,10 +10,10 @@ class DioHelper {
   static void initialDio (){
     dio = Dio(
       BaseOptions(
-        baseUrl: "http://drifters.runasp.net:44326",
+        baseUrl: ApiEndPoint.baseUrl,
+        receiveTimeout:const Duration(seconds: 10),
+        sendTimeout: const Duration(seconds: 10),
         receiveDataWhenStatusError: true,
-          connectTimeout: const Duration(seconds: 10),
-          receiveTimeout: const Duration(seconds: 10),
           headers:{
           'Content-Type': 'application/json',
           'accept': '*/*'
@@ -21,17 +22,21 @@ class DioHelper {
     );
   }
 
-static test ()async{
-   await dio?.get(ApiEndPoint.login,queryParameters: {"userName":"loginEntity.userName",
-      "password":"loginEntity.password",}).then((value){print(value.data);}).catchError((error){print(error.toString());});
+ static Future<Map<String,dynamic>> getData ({required String url, required Map<String,dynamic> data})async{
+    try{
+      final result =  await dio?.get(url,data: data);
+      return result?.data;
+    }catch (e){
+      if (e is DioException){
+        return e.response?.data;
+      }else {
+        return {"error":e.toString()};
+      }
+    }
   }
 
- static Future getData ({required String url, required Map<String,dynamic> data})async{
-    return await dio?.get(url,queryParameters: data);
-  }
-
- static Future postData ({required String url ,required Map<String,dynamic> data})async{
-    return await dio?.get(url,data: data);
+ static Future<Response?> postData ({required String url ,required Map<String,dynamic> data})async{
+    return await dio?.post(url,data: data);
   }
 
  static Future putData ({required String url ,required Map<String,dynamic> data})async{

@@ -1,3 +1,4 @@
+import 'package:anomatrix/core/errors/error_message.dart';
 import 'package:anomatrix/core/errors/exception/exception.dart';
 import 'package:anomatrix/core/errors/failure/failure.dart';
 import 'package:anomatrix/core/network/network_info.dart';
@@ -12,17 +13,19 @@ class LoginRepoImpl extends LoginRepo{
 
   LoginRepoImpl({required this.networkInfo,required this.loginRemoteData});
   @override
-  Future<Either<Failure, String>> login({required LoginEntity loginEntity})async {
+  Future<Either<Failure,Map<String,dynamic>>> login({required LoginEntity loginEntity})async {
     if(await networkInfo.isConnected()){
       try{
         final result = await loginRemoteData.login(loginEntity: loginEntity);
         return right(result);
       }on ServerException{
-        return left(ServerFailure());
+        return left(ServerFailure(errorMessage: ErrorStrings.serverError));
+      }on LoginException catch(e){
+        return left(LoginFailure(errorMessage: e.error));
       }
     }
     else{
-      return left(NetworkFailure());
+      return left(NetworkFailure(errorMessage: ErrorStrings.checkYouInternetConnection));
     }
   }
 

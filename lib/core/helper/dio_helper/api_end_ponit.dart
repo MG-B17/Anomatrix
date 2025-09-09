@@ -1,6 +1,6 @@
 class ApiEndPoint {
 
-  static const String baseUrl ="http://drifters.runasp.net";
+  static const String baseUrl ="https://drifters.runasp.net";
 
   static const String register = "/api/Account/Register";
 

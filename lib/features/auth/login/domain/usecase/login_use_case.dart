@@ -9,7 +9,7 @@ class LoginUseCase {
 
   LoginUseCase({required this.loginRepo});
 
-  Future<Either<Failure,String>> call ({required LoginEntity loginEntity})async{
+  Future<Either<Failure,Map<String,dynamic>>> call ({required LoginEntity loginEntity})async{
     return await loginRepo.login(loginEntity: loginEntity);
   }
 }

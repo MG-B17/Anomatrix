@@ -1,14 +1,13 @@
 import 'dart:developer';
-import 'package:anomatrix/core/helper/dio_helper/dio_helper.dart';
 import 'package:anomatrix/core/utils/color/color_manager.dart';
 import 'package:anomatrix/core/utils/widgets/custom_text_button.dart';
+import 'package:anomatrix/core/utils/widgets/error_dialog.dart';
 import 'package:anomatrix/core/utils/widgets/loading_widget.dart';
-import 'package:anomatrix/features/auth/login/data/login_remote_data/login_remote_data.dart';
-import 'package:anomatrix/features/auth/login/domain/entity/login_entity.dart';
 import 'package:anomatrix/features/auth/login/presentation/controller/cubit.dart';
 import 'package:anomatrix/features/auth/login/presentation/controller/state.dart';
 import 'package:anomatrix/features/auth/reset_password/presentation/screens/reset_password.dart';
 import 'package:anomatrix/features/auth/sing_up/presentation/screen/sing_up.dart';
+import 'package:anomatrix/features/home/presentation/home.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -30,7 +29,13 @@ class LoginForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<LoginCubit,LoginStates>(
-      listener: (context,state){},
+      listener: (context,state){
+        if(state is LoginFail){
+          showDialog(context: context, builder:(context)=>ErrorDialog(errorMessage: state.errorMessage));
+        }if(state is LoginSuccessful){
+          PushNavigationAndRemove().navigation(context: context, screen:Home());
+        }
+      },
       builder: (context,state){
         return Align(
           alignment: Alignment.bottomCenter,
@@ -87,6 +92,7 @@ class LoginForm extends StatelessWidget {
                         onTap: () {
                           if (_formKey.currentState!.validate()) {
                             log(AppStrings.orLoginWith);
+                            LoginCubit.get(context).login(userName: _nameController.text, password: _passwordController.text, context: context);
                           }
                         },
                         buttonText: AppStrings.login,
@@ -94,9 +100,7 @@ class LoginForm extends StatelessWidget {
                       SizedBox(
                         height: 10.h,
                       ),
-
                       AppTextSpan(text:AppStrings.doesNotHaveAccount, boldText:AppStrings.signUp, onTap:(){
-                      DioHelper.test();
                          PushNavigation().navigation(context: context, screen: SingUp());
                       }),
                       SizedBox(

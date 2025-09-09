@@ -4,20 +4,22 @@ import 'package:anomatrix/core/helper/dio_helper/dio_helper.dart';
 import 'package:anomatrix/features/auth/login/domain/entity/login_entity.dart';
 import 'package:dio/dio.dart';
 
+
 class LoginRemoteData {
 
-  Future<String>login({required LoginEntity loginEntity})async{
+  Future<Map<String,dynamic>>login({required LoginEntity loginEntity})async{
     try{
-     final result = await DioHelper.postData(url: ApiEndPoint.login, data:{
+     final result =  await DioHelper.postData(url: ApiEndPoint.login, data:{
         "userName":loginEntity.userName,
         "password":loginEntity.password,
-      }).then((value){
-        print(value);
-     });
-     print(result);
-      return "LoginSuccess";
-    }on DioException{
-      throw ServerException();
+      });
+     return result?.data;
+    }catch (e){
+      if (e is DioException){
+        throw LoginException(error: e.response?.data["message"]);
+      }else {
+        throw ServerException();
+      }
     }
   }
 }

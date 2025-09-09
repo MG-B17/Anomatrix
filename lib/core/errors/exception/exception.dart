@@ -2,10 +2,13 @@ class ServerException implements Exception{}
 
 class NetworkException implements Exception{}
 
-class WrongPasswordException implements Exception{}
+class  LoginException implements Exception{
+  final String error ;
+  LoginException({required this.error});
+}
 
-class EmailNotFoundException implements Exception{}
+class SingUpException implements Exception{
+ final  String error;
 
-class EmailUsedBeforeException implements Exception{}
-
-class UnexpectedException implements Exception{}
+  SingUpException({required this.error});
+}

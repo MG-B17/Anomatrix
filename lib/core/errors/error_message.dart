@@ -10,7 +10,7 @@ class ErrorStrings{
 
   static const String checkYouInternetConnection="Please , Check Your Internet connection";
 
-  static const String wrongPassword ="Wrong Password";
+  static const String invalidUserNameOrPassword =" Invalid UserName or Password";
 
   static const String accountDoesNotFound="No Account Found For this Email";
 
