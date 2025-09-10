@@ -19,3 +19,11 @@ class SingUpFailure extends Failure{
   SingUpFailure({required super.errorMessage});
 }
 
+class GetProfileFailure extends Failure{
+  GetProfileFailure({required super.errorMessage});
+}
+
+class LogoutFailure extends Failure{
+  LogoutFailure({required super.errorMessage});
+}
+

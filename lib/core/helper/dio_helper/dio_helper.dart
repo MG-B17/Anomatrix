@@ -22,21 +22,12 @@ class DioHelper {
     );
   }
 
- static Future<Map<String,dynamic>> getData ({required String url, required Map<String,dynamic> data})async{
-    try{
-      final result =  await dio?.get(url,data: data);
-      return result?.data;
-    }catch (e){
-      if (e is DioException){
-        return e.response?.data;
-      }else {
-        return {"error":e.toString()};
-      }
-    }
+ static Future<Response?> getData ({required String url,Map<String,dynamic>? data,Map<String,dynamic>? headers})async{
+    return await dio?.get(url,data: data,options:Options(headers:headers));
   }
 
- static Future<Response?> postData ({required String url ,required Map<String,dynamic> data})async{
-    return await dio?.post(url,data: data);
+ static Future<Response?> postData ({required String url , Map<String,dynamic>? data,Map<String,dynamic>? headers})async{
+    return await dio?.post(url,data: data,options:Options(headers:headers));
   }
 
  static Future putData ({required String url ,required Map<String,dynamic> data})async{

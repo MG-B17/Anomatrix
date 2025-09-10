@@ -12,3 +12,16 @@ class SingUpException implements Exception{
 
   SingUpException({required this.error});
 }
+
+class GetUserDataException implements Exception{
+  final String message ;
+
+  GetUserDataException({required this.message});
+}
+
+
+class LogoutException implements Exception{
+  final String message ;
+
+  LogoutException({required this.message});
+}

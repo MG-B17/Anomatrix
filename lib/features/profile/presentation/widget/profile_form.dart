@@ -8,13 +8,13 @@ import '../../../../core/utils/strings/app_strings.dart';
 class ProfileForm extends StatelessWidget {
   ProfileForm({super.key,required this.rule,required this.name,required this.email,required this.phone,required this.password,required this.companyAndRegion,required this.location});
 
-  final String rule ;
-  final String name ;
-  final String email;
-  final String phone;
-  final String password;
-  final String location;
-  final String companyAndRegion;
+  final String? rule ;
+  final String? name ;
+  final String? email;
+  final String? phone;
+  final String? password;
+  final String? location;
+  final String? companyAndRegion;
   final TextEditingController roleController =TextEditingController();
   final TextEditingController nameController =TextEditingController();
   final TextEditingController emailController =TextEditingController();
@@ -27,13 +27,13 @@ class ProfileForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    roleController.text=rule;
-    nameController.text=name;
-    emailController.text=email;
-    phoneController.text=phone;
-    passwordController.text=password;
-    companyAndRegionController.text=companyAndRegion;
-    locationController.text=location;
+    roleController.text=rule??"";
+    nameController.text=name??"";
+    emailController.text=email??"";
+    phoneController.text=phone??"";
+    passwordController.text=password??"";
+    companyAndRegionController.text=companyAndRegion??"";
+    locationController.text=location??"";
     return Form(
       key: formKey,
       child: Column(

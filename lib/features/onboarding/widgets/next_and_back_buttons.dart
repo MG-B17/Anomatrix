@@ -1,3 +1,5 @@
+import 'package:anomatrix/core/helper/local_data_helper/cache_helper.dart';
+import 'package:anomatrix/core/helper/local_data_helper/local_data_keys.dart';
 import 'package:anomatrix/features/onboarding/widgets/smooth_page_indicator.dart';
 import 'package:flutter/material.dart';
 
@@ -27,6 +29,7 @@ class NextAndBackButtons extends StatelessWidget {
         CustomTextButton(textColor: ColorManager.textColor, text:AppStrings.next, onTap:(){
           if(isLast){
             PushNavigation().navigation(context: context, screen:SingUp());
+            CacheHelper.setBoolData(key: LocalDataKeys.onboarding, value:true);
           }else{
             pageController.nextPage(duration:const Duration(milliseconds: 750), curve:Curves.fastOutSlowIn);
           }
