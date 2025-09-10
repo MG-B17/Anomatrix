@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 class CustomButton extends StatelessWidget {
   final Function()? onTap;
-  final String? buttonText;
+  final String buttonText;
   final Color? buttonColor;
   final double width ;
   final double height;
@@ -24,15 +24,15 @@ class CustomButton extends StatelessWidget {
           height: height.h,
           width: width,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(25.r),
-            color: ColorManager.secondaryColor
+              borderRadius: BorderRadius.circular(25.r),
+              color:buttonColor?? ColorManager.secondaryColor
           ),
           child: Center(
             child: Text(
               buttonText!,
               style: TextStyle(
-                  color: ColorManager.textColor,
-                  fontSize: 20.sp,
+                color: ColorManager.textColor,
+                fontSize: 20.sp,
               ),
             ),
           ),

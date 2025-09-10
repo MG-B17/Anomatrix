@@ -16,8 +16,11 @@ class AppStrings {
 
   static const String next = "Next";
   static const String reset = "Reset";
-
+  static const String continuee = "Continue";
   static const String back ="Back";
+  static const String selectyoursite ="Select  your  Site  Type ";
+
+
 
   static const String signUp ="Sign Up";
 
@@ -48,6 +51,24 @@ class AppStrings {
   static const String passwordchanged ="Password Changed";
 
   static const String hint ='****';
+  static const String camear88 ='88 Camera';
+  static const String CityWalk ='City Walk';
+  static const String camear120="210 Camera";
+  static const String dubaimall ='Dubai Mall';
+  static const String camear152="152 Camera";
+  static const String mallof="Mall of the Emirates";
+  static const String cancel ='Cancel';
+  static const String host ='Host';
+  static const String rtsp ='RTSP Path';
+  static const String enabled ='Enabled';
+  static const String cameralocation ='Camera Loaction';
+  static const String port ='Port Number';
+  static const String test ="Test Connection";
+
+
+
+
+
 
   static const String firstname ='First Name';
 
