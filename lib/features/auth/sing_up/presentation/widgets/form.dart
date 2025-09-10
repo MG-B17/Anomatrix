@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'package:anomatrix/config/navigation/navigation.dart';
+import 'package:anomatrix/core/utils/color/color_manager.dart';
 import 'package:anomatrix/core/utils/widgets/app_text_span.dart';
 import 'package:anomatrix/core/utils/widgets/error_dialog.dart';
 import 'package:anomatrix/core/utils/widgets/loading_widget.dart';
@@ -31,7 +32,13 @@ class SingUpForm extends StatelessWidget {
     return BlocConsumer<SingUpCubit,SingUpState>(
       listener: (context,state){
         if(state is SingUpFail){
-          showDialog(context: context, builder:(context)=>ErrorDialog(errorMessage:state.errorMessage));
+          showDialog(context: context, builder:(context)=>AppDialog(errorMessage:state.errorMessage));
+        }if(state is SingUpSuccessful){
+          showDialog(context: context, builder:(context)=>AppDialog(errorMessage:state.message,icon:Icons.done,iconColor: ColorManager.green,));
+          _nameController.clear();
+          _emailController.clear();
+          _passwordController.clear();
+          _confirmPasswordController.clear();
         }
       },
       builder:(context,state){

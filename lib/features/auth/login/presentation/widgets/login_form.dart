@@ -31,7 +31,7 @@ class LoginForm extends StatelessWidget {
     return BlocConsumer<LoginCubit,LoginStates>(
       listener: (context,state){
         if(state is LoginFail){
-          showDialog(context: context, builder:(context)=>ErrorDialog(errorMessage: state.errorMessage));
+          showDialog(context: context, builder:(context)=>AppDialog(errorMessage: state.errorMessage));
         }if(state is LoginSuccessful){
           PushNavigationAndRemove().navigation(context: context, screen:Home());
         }

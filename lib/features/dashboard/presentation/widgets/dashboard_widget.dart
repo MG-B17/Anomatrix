@@ -3,8 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/utils/color/color_manager.dart';
 
-class DasBoardWidget extends StatelessWidget {
-  const DasBoardWidget({super.key,required this.percent,required this.number,required this.tittle});
+class DashboardWidget extends StatelessWidget {
+  const DashboardWidget({super.key,required this.percent,required this.number,required this.tittle});
 
   final String tittle ;
   final String number ;
@@ -43,7 +43,7 @@ class DasBoardWidget extends StatelessWidget {
             ),
           ),
           Text(
-           percent,
+            percent,
             style: TextStyle(
                 color: Colors.green,
                 fontSize: 15.sp,

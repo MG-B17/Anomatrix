@@ -14,6 +14,6 @@ class SingUpCubit extends Cubit<SingUpState>{
    emit(LoadingSingUp());
    final SingUpEntity singUpEntity = SingUpEntity(userName: userName, email: email, password: password);
    final result = await singUpUseCase(singUpEntity: singUpEntity);
-   result.fold((failure)=>emit(SingUpFail(errorMessage:failure.errorMessage)),(r)=>emit(SingUpSuccessful()));
+   result.fold((failure)=>emit(SingUpFail(errorMessage:failure.errorMessage)),(r)=>emit(SingUpSuccessful(message: r.values.first)));
  }
 }

@@ -3,20 +3,22 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../color/color_manager.dart';
 
-class ErrorDialog extends StatelessWidget {
-  const ErrorDialog({super.key,required this.errorMessage});
+class AppDialog extends StatelessWidget {
+  const AppDialog({super.key,required this.errorMessage,this.icon=Icons.error_outline,this.iconColor=ColorManager.errorColor});
 
   final String errorMessage;
+  final IconData icon ;
+  final Color? iconColor;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding:EdgeInsets.symmetric(vertical: 10.h,horizontal: 10.w),
+      padding:EdgeInsets.symmetric(vertical: 15.h,horizontal: 15.w),
       child: AlertDialog(
         backgroundColor: ColorManager.drawerBackgroundColor,
         icon: Icon(
-          Icons.error_outline,
-          color: ColorManager.errorColor,
+          icon,
+          color: iconColor,
           size:30.sp,
         ),
         content: Text(

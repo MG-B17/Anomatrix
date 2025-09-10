@@ -1,9 +1,11 @@
 import 'package:anomatrix/config/navigation/navigation.dart';
 import 'package:anomatrix/core/utils/widgets/error_dialog.dart';
 import 'package:anomatrix/features/auth/login/presentation/screen/login.dart';
+import 'package:anomatrix/features/dashboard/presentation/screen/dashboard_screen.dart';
 import 'package:anomatrix/features/full_video_detection/presentation/screen/full_video_detection.dart';
 import 'package:anomatrix/features/profile/presentation/controller/cubit.dart';
 import 'package:anomatrix/features/profile/presentation/controller/state.dart';
+import 'package:anomatrix/features/site_selection_camera/presentation/screen/site_selection_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -28,8 +30,12 @@ class AppFeatures extends StatelessWidget {
               fontSize: 16.sp
           ),
         ),
-        AppFeatureWidget(icon: "assets/images/logo.png", featureName:AppStrings.dashboard,onTap:(){},),
-        AppFeatureWidget(icon: "assets/images/logo.png", featureName:AppStrings.addCamera,onTap:(){}),
+        AppFeatureWidget(icon: "assets/images/logo.png", featureName:AppStrings.dashboard,onTap:(){
+          PushNavigation().navigation(context: context, screen: DashboardScreen());
+        },),
+        AppFeatureWidget(icon: "assets/images/logo.png", featureName:AppStrings.addCamera,onTap:(){
+          PushNavigation().navigation(context: context, screen:SiteSelectionScreen());
+        }),
         AppFeatureWidget(
             icon: "assets/images/logo.png",
             featureName:AppStrings.fullVideoDetection,
@@ -43,9 +49,9 @@ class AppFeatures extends StatelessWidget {
         BlocConsumer<ProfileCubit,ProfileStates>(
           listener: (context,state){
             if(state is LoadingLogout){
-              showDialog(context: context, builder:(context)=>ErrorDialog(errorMessage: "Please wait"));
+              showDialog(context: context, builder:(context)=>AppDialog(errorMessage: "Please wait"));
             }if (state is LogoutSuccess){
-              showDialog(context: context, builder:(context)=>ErrorDialog(errorMessage: state.message));
+              showDialog(context: context, builder:(context)=>AppDialog(errorMessage: state.message));
               Future.delayed(const Duration(seconds: 3),(){
                 PushNavigationAndRemove().navigation(context: context, screen: Login());
               });

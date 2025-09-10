@@ -3,10 +3,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/utils/color/color_manager.dart';
 import '../../../../core/utils/strings/app_strings.dart';
-import 'dasboard_widget.dart';
+import 'dashboard_widget.dart';
 
-class DashBoard extends StatelessWidget {
-  const DashBoard({super.key});
+
+class DashBoards extends StatelessWidget {
+  const DashBoards({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -28,9 +29,9 @@ class DashBoard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                DasBoardWidget(percent: "12%", number:"12", tittle:AppStrings.totalAlert),
-                DasBoardWidget(percent: "12%", number:"12", tittle:AppStrings.activeCamera),
-                DasBoardWidget(percent: "12%", number:"12", tittle:AppStrings.criticalEvents),
+                DashboardWidget(percent: "12%", number:"12", tittle:AppStrings.totalAlert),
+                DashboardWidget(percent: "12%", number:"12", tittle:AppStrings.activeCamera),
+                DashboardWidget(percent: "12%", number:"12", tittle:AppStrings.criticalEvents),
 
               ],
             ),
