@@ -19,9 +19,33 @@ class GetUserDataException implements Exception{
   GetUserDataException({required this.message});
 }
 
+class UpdateUserDataException implements Exception{
+  final String message ;
+
+  UpdateUserDataException({required this.message});
+}
+
 
 class LogoutException implements Exception{
   final String message ;
 
   LogoutException({required this.message});
+}
+
+class ResetPasswordException implements Exception{
+  final String message ;
+
+  ResetPasswordException({required this.message});
+}
+
+class DashboardException implements Exception{
+  final String message ;
+
+  DashboardException({required this.message});
+}
+
+class CameraDetailsException implements Exception{
+  final String message ;
+
+  CameraDetailsException({required this.message});
 }

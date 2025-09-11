@@ -18,6 +18,20 @@ class GetProfileDataFail extends ProfileStates{
 }
 
 
+class LoadingUpdateProfile extends ProfileStates{}
+
+class UpdateProfileSuccess extends ProfileStates{
+  final String message;
+  UpdateProfileSuccess({required this.message});
+}
+
+class UpdateProfileFail extends ProfileStates{
+  final String errorMessage ;
+
+  UpdateProfileFail({required this.errorMessage});
+}
+
+
 class LoadingLogout extends ProfileStates{}
 
 class LogoutSuccess extends ProfileStates{
@@ -30,3 +44,4 @@ class LogoutFail extends ProfileStates{
 
   LogoutFail({required this.errorMessage});
 }
+

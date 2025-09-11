@@ -6,28 +6,24 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/utils/color/color_manager.dart';
 
 class DisPlayCamera extends StatelessWidget {
-  const DisPlayCamera({super.key});
+  const DisPlayCamera({super.key,required this.url});
+  final String url ;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding:EdgeInsets.symmetric(vertical: 10.h,horizontal: 16.w),
-      child: InkWell(
-        onTap: (){
-          PushNavigation().navigation(context: context, screen:CameraDetails());
-        },
-        child: Container(
-          width: double.infinity,
-          height:190.h,
-          decoration: BoxDecoration(
-              color: ColorManager.greyColor,
-              borderRadius: BorderRadius.circular(10.r)
-          ),
-          child:Icon(
-            Icons.camera_alt_outlined,
-            size: 100.sp,
-            color: ColorManager.secondaryColor,
-          ),
+      child: Container(
+        width: double.infinity,
+        height:190.h,
+        decoration: BoxDecoration(
+            color: ColorManager.greyColor,
+            borderRadius: BorderRadius.circular(10.r)
+        ),
+        child:Icon(
+          Icons.camera_alt_outlined,
+          size: 100.sp,
+          color: ColorManager.secondaryColor,
         ),
       ),
     );

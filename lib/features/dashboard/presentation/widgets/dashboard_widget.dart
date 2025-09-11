@@ -4,11 +4,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/utils/color/color_manager.dart';
 
 class DashboardWidget extends StatelessWidget {
-  const DashboardWidget({super.key,required this.percent,required this.number,required this.tittle});
+  const DashboardWidget({super.key,required this.number,required this.tittle});
 
   final String tittle ;
   final String number ;
-  final String percent ;
+
 
   @override
   Widget build(BuildContext context) {
@@ -42,14 +42,6 @@ class DashboardWidget extends StatelessWidget {
                 fontWeight: FontWeight.w500
             ),
           ),
-          Text(
-            percent,
-            style: TextStyle(
-                color: Colors.green,
-                fontSize: 15.sp,
-                fontWeight: FontWeight.w500
-            ),
-          )
         ],
       ),
     );

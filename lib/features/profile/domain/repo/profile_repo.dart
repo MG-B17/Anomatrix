@@ -7,4 +7,6 @@ abstract class ProfileRepo {
   Future<Either<Failure,UserDataEntity>> getUserData();
 
   Future<Either<Failure,Map<String,dynamic>>> logOut();
+
+  Future<Either<Failure,Map<String,dynamic>>> updateProfile({required UserDataEntity userData});
 }

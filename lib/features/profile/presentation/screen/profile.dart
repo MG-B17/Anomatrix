@@ -20,37 +20,28 @@ class Profile extends StatelessWidget {
     return BlocConsumer<ProfileCubit,ProfileStates>(
       listener: (context,state){},
       builder: (context,state){
-        if (state is LoadingGetProfileData){
-          return Scaffold(
-            body: SafeArea(child: LoadingWidget()),
-          );
-        }else{
           return Scaffold(
             appBar:customAppBar(screenTittle: AppStrings.profile, context: context),
             body: SingleChildScrollView(
               child: Padding(
                 padding:EdgeInsets.symmetric(horizontal: 24.w,vertical: 5.h),
-                child:state is GetProfileDataSuccess? Column(
-                  spacing: 15.h,
+                child:Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    ProfileImageAndName(),
                     ProfileForm(
-                      rule: state.userData.role,
-                      name: state.userData.name,
-                      email: state.userData.email,
-                      phone:state.userData.phoneNumber,
-                      password: "**********",
-                      companyAndRegion: state.userData.company,
-                      location: state.userData.location,
+                      rule: ProfileCubit.get(context).originalUserData.role,
+                      name: ProfileCubit.get(context).originalUserData.name,
+                      email: ProfileCubit.get(context).originalUserData.email,
+                      phone:ProfileCubit.get(context).originalUserData.phoneNumber,
+                      companyAndRegion: ProfileCubit.get(context).originalUserData.company,
+                      location: ProfileCubit.get(context).originalUserData.location,
                     )
                   ],
-                ):SizedBox(),
+                ),
               ),
             ),
           );
-        }
-      },
+      }
     );
   }
 }

@@ -7,7 +7,10 @@ import 'dashboard_widget.dart';
 
 
 class DashBoards extends StatelessWidget {
-  const DashBoards({super.key});
+  const DashBoards({super.key,required this.totalAlertNumber,required this.activeCameraNumber,required this.criticalEventsNumber});
+  final int activeCameraNumber;
+  final int totalAlertNumber;
+  final int criticalEventsNumber;
 
   @override
   Widget build(BuildContext context) {
@@ -29,9 +32,9 @@ class DashBoards extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                DashboardWidget(percent: "12%", number:"12", tittle:AppStrings.totalAlert),
-                DashboardWidget(percent: "12%", number:"12", tittle:AppStrings.activeCamera),
-                DashboardWidget(percent: "12%", number:"12", tittle:AppStrings.criticalEvents),
+                DashboardWidget(number:"$totalAlertNumber", tittle:AppStrings.totalAlert),
+                DashboardWidget(number:"$activeCameraNumber", tittle:AppStrings.activeCamera),
+                DashboardWidget(number:"$criticalEventsNumber", tittle:AppStrings.criticalEvents),
 
               ],
             ),

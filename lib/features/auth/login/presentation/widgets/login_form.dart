@@ -3,8 +3,8 @@ import 'package:anomatrix/core/utils/color/color_manager.dart';
 import 'package:anomatrix/core/utils/widgets/custom_text_button.dart';
 import 'package:anomatrix/core/utils/widgets/error_dialog.dart';
 import 'package:anomatrix/core/utils/widgets/loading_widget.dart';
-import 'package:anomatrix/features/auth/login/presentation/controller/cubit.dart';
-import 'package:anomatrix/features/auth/login/presentation/controller/state.dart';
+import 'package:anomatrix/features/auth/controller/auth_cubit.dart';
+import 'package:anomatrix/features/auth/controller/auth_states.dart';
 import 'package:anomatrix/features/auth/reset_password/presentation/screens/reset_password.dart';
 import 'package:anomatrix/features/auth/sing_up/presentation/screen/sing_up.dart';
 import 'package:anomatrix/features/home/presentation/home.dart';
@@ -28,7 +28,7 @@ class LoginForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<LoginCubit,LoginStates>(
+    return BlocConsumer<AuthCubit,AuthStates>(
       listener: (context,state){
         if(state is LoginFail){
           showDialog(context: context, builder:(context)=>AppDialog(errorMessage: state.errorMessage));
@@ -92,7 +92,7 @@ class LoginForm extends StatelessWidget {
                         onTap: () {
                           if (_formKey.currentState!.validate()) {
                             log(AppStrings.orLoginWith);
-                            LoginCubit.get(context).login(userName: _nameController.text, password: _passwordController.text, context: context);
+                            AuthCubit.get(context).login(userName: _nameController.text, password: _passwordController.text, context: context);
                           }
                         },
                         buttonText: AppStrings.login,

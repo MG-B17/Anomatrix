@@ -6,7 +6,11 @@ import '../../../../core/utils/strings/app_strings.dart';
 import 'information_widget.dart';
 
 class CameraInfo extends StatelessWidget {
-  const CameraInfo({super.key});
+  const CameraInfo({super.key,required this.type,required this.cameraLocation,required this.status});
+
+  final String type;
+  final String cameraLocation;
+  final String status;
 
   @override
   Widget build(BuildContext context) {
@@ -20,15 +24,15 @@ class CameraInfo extends StatelessWidget {
         children: [
           InformationWidget(
             infoTittle:AppStrings.type,
-            info:"Suspicious Activity" ,
+            info:type,
           ),
           InformationWidget(
             infoTittle:AppStrings.location,
-            info:"Mall Entrance " ,
+            info:cameraLocation,
           ),
           InformationWidget(
             infoTittle:AppStrings.state,
-            info:"Open",
+            info:status,
             isLast: true,
           ),
         ],

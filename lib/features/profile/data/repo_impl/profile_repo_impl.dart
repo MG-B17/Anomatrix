@@ -46,4 +46,21 @@ class ProfileRepoImpl extends ProfileRepo{
       return left(NetworkFailure(errorMessage: ErrorStrings.checkYouInternetConnection));
     }
   }
+
+  @override
+  Future<Either<Failure, Map<String, dynamic>>> updateProfile({required UserDataEntity userData})async{
+    if(await networkInfo.isConnected()){
+      try{
+        final result = await profileRemoteData.upDataProfile(userData: userData);
+        return right(result);
+      }on UpdateUserDataException catch(e){
+        return left(UpdateProfileFailure(errorMessage:e.message));
+      }
+      on ServerException{
+        return left(ServerFailure(errorMessage: ErrorStrings.serverError));
+      }
+    }else{
+      return left(NetworkFailure(errorMessage: ErrorStrings.checkYouInternetConnection));
+    }
+  }
 }

@@ -18,6 +18,7 @@ class SingUpRemoteData {
       return result?.data;
     }catch (e){
       if (e is DioException){
+        print("SignUp failed: ${e.message}");
         throw SingUpException(error: e.response?.data.values.first[0]);
       }else {
         throw ServerException();

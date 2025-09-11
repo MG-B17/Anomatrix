@@ -19,4 +19,6 @@ class ErrorStrings{
   static const String unexpectedError="Unexpected Error , please wait or\ntry again later";
 
   static const String serverError="Server Error please wait";
+
+  static const String noDataChanges = "No Data Changes";
 }

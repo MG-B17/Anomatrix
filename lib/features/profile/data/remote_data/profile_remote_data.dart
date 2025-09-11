@@ -14,16 +14,7 @@ class ProfileRemoteData {
         final result = await  DioHelper.getData(url: ApiEndPoint.getProfile, headers: {
             "Authorization":"Bearer ${Variables.token}"
           });
-        final UserDataEntity userData = UserDataEntity(
-            image:result?.data["imageUrl"],
-            role:result?.data["role"],
-            name:result?.data["name"],
-            email:result?.data["email"],
-            phoneNumber:result?.data["phoneNumber"],
-            company:result?.data["company"],
-            location:result?.data["location"]
-        );
-        return userData;
+        return UserDataEntity.formJson(json: result?.data);
     }catch(e){
       if(e is DioException){
       throw GetUserDataException(message: e.response?.data);
@@ -43,6 +34,20 @@ class ProfileRemoteData {
     }catch(e){
       if(e is DioException){
        throw LogoutException(message: e.response?.data);
+      }else{
+        throw ServerException();
+      }
+    }
+  }
+
+  Future<Map<String,dynamic>> upDataProfile({required UserDataEntity userData})async{
+    try{
+      final result = await DioHelper.putData(url: ApiEndPoint.updateProfile, data: userData.toJson(),headers: {
+        "Authorization":"Bearer ${Variables.token}"});
+      return result?.data;
+    }catch(e){
+      if(e is DioException){
+        throw UpdateUserDataException(message: e.response?.data);
       }else{
         throw ServerException();
       }

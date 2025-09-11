@@ -4,7 +4,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/utils/color/color_manager.dart';
 
 class CameraStatus extends StatelessWidget {
-  const CameraStatus({super.key});
+  const CameraStatus({super.key,required this.id,required this.userName,required this.enabled});
+  final int id ;
+  final String userName;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +39,7 @@ class CameraStatus extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        "Camera 1",
+                        "Camera $id",
                         style: TextStyle(
                             color: ColorManager.textColor,
                             fontWeight: FontWeight.w500,
@@ -44,7 +47,7 @@ class CameraStatus extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        "Parking Lot A ",
+                        userName,
                         style: TextStyle(
                             color: ColorManager.greyColor,
                             fontSize: 14.sp,
@@ -58,7 +61,7 @@ class CameraStatus extends StatelessWidget {
                     width: 54.69.w,
                     height:18.92.h ,
                     child: Switch(
-                        value: false,
+                        value: enabled,
                         onChanged:(value){},
                       activeColor: ColorManager.textColor,
                       activeTrackColor: ColorManager.green,

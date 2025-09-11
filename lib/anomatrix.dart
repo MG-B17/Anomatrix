@@ -1,7 +1,7 @@
 import 'package:anomatrix/config/theme/app_theme.dart';
 import 'package:anomatrix/core/utils/variable/variables.dart';
-import 'package:anomatrix/features/auth/login/presentation/controller/cubit.dart';
-import 'package:anomatrix/features/auth/sing_up/presentation/controller/cubit.dart';
+import 'package:anomatrix/features/auth/controller/auth_cubit.dart';
+import 'package:anomatrix/features/dashboard/presentation/controller/cubit.dart';
 import 'package:anomatrix/features/profile/presentation/controller/cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,9 +21,9 @@ class Anomatrix extends StatelessWidget {
       builder: (_ , child){
         return MultiBlocProvider(
           providers: [
-            BlocProvider(create:(context)=>di.sl<LoginCubit>()),
-            BlocProvider(create:(context)=>di.sl<SingUpCubit>()),
+            BlocProvider(create:(context)=>di.sl<AuthCubit>()),
             BlocProvider(create:(context)=>di.sl<ProfileCubit>()),
+            BlocProvider(create:(context)=>di.sl<DashboardCubit>()),
           ],
           child: MaterialApp(
             theme: appTheme,

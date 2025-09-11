@@ -1,6 +1,7 @@
 import 'package:anomatrix/core/utils/color/color_manager.dart';
 import 'package:anomatrix/core/utils/strings/app_strings.dart';
 import 'package:anomatrix/features/camera_details/presentation/widget/dispaly_camera.dart';
+import 'package:anomatrix/features/home/presentation/widgets/display_live_camera.dart';
 import 'package:anomatrix/features/home/presentation/widgets/drawer/app_drawer.dart';
 import 'package:anomatrix/features/home/presentation/widgets/home_app_bar.dart';
 import 'package:flutter/material.dart';
@@ -32,7 +33,7 @@ class Home extends StatelessWidget {
           SliverList(
             delegate: SliverChildBuilderDelegate(
               childCount: 10,
-                  (context,index)=>DisPlayCamera(),
+                  (context,index)=>DisPlayLiveCamera(url:"",id: index,),
             ),
           )
         ],

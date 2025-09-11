@@ -146,4 +146,6 @@ class AppStrings {
 
   static const String results  ="Results";
 
+  static const String update ="Update";
+
 }

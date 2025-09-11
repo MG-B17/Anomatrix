@@ -4,10 +4,8 @@ import 'package:anomatrix/core/utils/color/color_manager.dart';
 import 'package:anomatrix/core/utils/widgets/app_text_span.dart';
 import 'package:anomatrix/core/utils/widgets/error_dialog.dart';
 import 'package:anomatrix/core/utils/widgets/loading_widget.dart';
-import 'package:anomatrix/features/auth/sing_up/data/remote_data/sing_up_remote_data.dart';
-import 'package:anomatrix/features/auth/sing_up/domain/entity/sing_up_entity.dart';
-import 'package:anomatrix/features/auth/sing_up/presentation/controller/cubit.dart';
-import 'package:anomatrix/features/auth/sing_up/presentation/controller/state.dart';
+import 'package:anomatrix/features/auth/controller/auth_cubit.dart';
+import 'package:anomatrix/features/auth/controller/auth_states.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -29,7 +27,7 @@ class SingUpForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<SingUpCubit,SingUpState>(
+    return BlocConsumer<AuthCubit,AuthStates>(
       listener: (context,state){
         if(state is SingUpFail){
           showDialog(context: context, builder:(context)=>AppDialog(errorMessage:state.errorMessage));
@@ -109,7 +107,7 @@ class SingUpForm extends StatelessWidget {
                       onTap: () {
                         if (_formKey.currentState!.validate()) {
                           log(AppStrings.orLoginWith);
-                          SingUpCubit.get(context).singUp(
+                          AuthCubit.get(context).singUp(
                               userName: _nameController.text,
                               email:_emailController.text,
                               password: _passwordController.text,
@@ -132,7 +130,6 @@ class SingUpForm extends StatelessWidget {
                     ),
                     AppTextSpan(text:AppStrings.alreadyHaveAccount, boldText:AppStrings.login, onTap:(){
                       PushNavigation().navigation(context: context, screen: Login());
-                      SingUpRemoteData().singUp(singUpEntity: SingUpEntity(userName: "userName", email: "email", password: "password"));
                     }),
                   ],
                 ),

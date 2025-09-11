@@ -19,4 +19,8 @@ class ApiEndPoint {
   static const String updateProfile ="/api/User/profile";
 
   static const String changePassword ="/api/User/ChangePassword";
+
+  static const String  dashboard="/api/Dashboard";
+
+  static const String getCameraDetails="/api/Cameras";
 }

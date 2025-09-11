@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/utils/color/color_manager.dart';
+import '../../../../core/utils/validator/app_validator.dart';
 
 class ProfileCustomTextFormFiled extends StatelessWidget {
-  const ProfileCustomTextFormFiled({super.key,required this.label,required this.controller});
+  const ProfileCustomTextFormFiled({super.key,required this.label,required this.controller,this.validation});
   final String label ;
   final TextEditingController controller ;
+  final String? Function(String?)? validation;
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +20,7 @@ class ProfileCustomTextFormFiled extends StatelessWidget {
           child: SizedBox(
             width: double.infinity,
             child: Row(
+              spacing: 25.w,
               children: [
                 Text(
                   label,
@@ -39,6 +42,7 @@ class ProfileCustomTextFormFiled extends StatelessWidget {
                     decoration: InputDecoration(
                       border: InputBorder.none
                     ),
+                    validator:validation,
                   ),
                 ),
               ],
