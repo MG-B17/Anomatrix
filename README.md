@@ -9,11 +9,16 @@
 
 
 ## 🚀 Features
-- .
-- .
-- .
-- .
-- .
+- Onboarding .
+- Sing up .
+- Login .
+- Rest password . 
+- Add site .
+- Add camera .
+- Home display live camera .
+- Full video detection .
+- Dashboard .
+- Profile .
 
 
 ## 🔨 Technologies Used
