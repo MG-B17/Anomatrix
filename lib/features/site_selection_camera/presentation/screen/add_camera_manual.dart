@@ -1,4 +1,6 @@
+import 'package:anomatrix/config/navigation/navigation.dart';
 import 'package:anomatrix/core/utils/widgets/error_dialog.dart';
+import 'package:anomatrix/features/home/presentation/home.dart';
 import 'package:anomatrix/features/site_selection_camera/presentation/controller/cubit.dart';
 import 'package:anomatrix/features/site_selection_camera/presentation/controller/state.dart';
 import 'package:flutter/material.dart';
@@ -31,6 +33,7 @@ class AddCameraManual extends StatelessWidget {
         listener:(context,state){
           if(state is AddCameraSuccessful){
             showDialog(context: context, builder:(context)=>AppDialog(errorMessage: "Camera Added Successful",icon: Icons.done,iconColor: ColorManager.green,));
+            PushNavigationAndRemove().navigation(context: context, screen:Home());
           }
         },
         builder:(context,state){

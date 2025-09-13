@@ -37,17 +37,7 @@ class Home extends StatelessWidget {
             BlocConsumer<LiveCameraCubit,LiveCameraState>(
               listener: (context,state){},
                 builder:(context,state) {
-                if(state is GetLiveCameraSuccessful){
-                  return SliverList(
-                    delegate: SliverChildBuilderDelegate(
-                      childCount:state.data.length,
-                          (context,index)=>DisPlayLiveCamera(
-                        url:state.data[index].url,
-                        id:state.data[index].id,
-                      ),
-                    ),
-                  );
-                }else if(state is LoadingGetLiveCamera){
+                if(state is LoadingGetLiveCamera){
                   return SliverToBoxAdapter(child: LoadingWidget());
                 }else if(state is GetLiveCameraFail){
                   return UnexpectedErrorWidget(message: state.errorMassage);

@@ -13,7 +13,7 @@ class UploadVideoRemoteData {
   static void initialDio (){
     dio = Dio(
         BaseOptions(
-            baseUrl:"https://8000-dep-01k508s0src31cwzsacamnar63-d.cloudspaces.litng.ai/" ,
+            baseUrl:"https://8000-dep-01k4skjdyfyda9zpn053x7h6sf-d.cloudspaces.litng.ai/" ,
             receiveDataWhenStatusError: true,
             headers:{
               'Content-Type': 'application/json',
@@ -34,10 +34,11 @@ class UploadVideoRemoteData {
           "Authorization": "Bearer 4326ff8f-326b-4464-a103-dc7c493b85cf",
         }),
       );
-      final response = VideoDetectionResponseModel.formJason(json: result?.data);;
+      final response = VideoDetectionResponseModel.formJason(json: result?.data);
       return response.result;
     } catch (e) {
       if (e is DioException) {
+        print(e.response?.data);
         throw VideoDetectionException(message:ErrorStrings.videoDetectionServerNotAvailable);
       }else{
         throw ServerException();
