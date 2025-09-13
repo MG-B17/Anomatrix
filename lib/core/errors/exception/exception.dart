@@ -49,3 +49,27 @@ class CameraDetailsException implements Exception{
 
   CameraDetailsException({required this.message});
 }
+
+class SiteSelectionException implements Exception{
+  final String message ;
+
+  SiteSelectionException({required this.message});
+}
+
+class VideoDetectionException implements Exception{
+  final String message ;
+
+  VideoDetectionException({required this.message});
+}
+
+class AddCameraException implements Exception{
+  final String message ;
+
+  AddCameraException({required this.message});
+}
+
+class LiveCameraException implements Exception{
+  final String message ;
+
+  LiveCameraException({required this.message});
+}

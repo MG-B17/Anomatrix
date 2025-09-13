@@ -23,4 +23,10 @@ class ApiEndPoint {
   static const String  dashboard="/api/Dashboard";
 
   static const String getCameraDetails="/api/Cameras";
+
+  static const String siteSelection ="/api/Onboarding/SiteSelection";
+
+  static const String addCamera="/api/Cameras";
+
+  static const String liveCamera ="/api/Home/rtsp";
 }

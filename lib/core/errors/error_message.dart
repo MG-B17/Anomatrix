@@ -21,4 +21,6 @@ class ErrorStrings{
   static const String serverError="Server Error please wait";
 
   static const String noDataChanges = "No Data Changes";
+
+  static const String videoDetectionServerNotAvailable ="Sorry,\nServer not available Now.\nPlease try again later ";
 }

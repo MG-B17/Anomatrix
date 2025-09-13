@@ -3,7 +3,7 @@ import 'dart:convert';
 class CameraEntity {
 
   final int id ;
-  final String hlsPublicUrl;
+  final String? hlsPublicUrl;
   final String type;
   final String cameraLocation;
   final String status ;
@@ -15,7 +15,7 @@ class CameraEntity {
         id:json["id"],
         type:json["type"] ,
         cameraLocation:json["cameraLocation"] ,
-        hlsPublicUrl:json["hlsPublicUrl"] ,
+        hlsPublicUrl:json["hlsPublicUrl"] ??"",
         status: json["status"]
     );
   }

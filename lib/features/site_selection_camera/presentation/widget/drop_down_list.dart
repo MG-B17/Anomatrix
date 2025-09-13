@@ -1,5 +1,6 @@
 import 'package:anomatrix/core/utils/color/color_manager.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomDropdownWidget extends StatelessWidget {
   final String hintText;
@@ -17,35 +18,46 @@ class CustomDropdownWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 15),
-      decoration: BoxDecoration(
-        color: ColorManager.containerColor,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: DropdownButtonFormField<String>(
-        value: value,
-        items:
-            items.map((String item) {
-              return DropdownMenuItem<String>(
-                value: item,
-                child: Text(
-                  item,
-                  style: TextStyle(color: ColorManager.textColor),
-                ),
-              );
-            }).toList(),
-        onChanged: onChanged,
-        isExpanded: true,
-        decoration: InputDecoration(
-
-          border: InputBorder.none,
-          hintText: hintText,
-          hintStyle:  TextStyle(color: Colors.white70, fontSize: 16),
+    return SliverPadding(
+      padding:EdgeInsets.symmetric(vertical: 15.h),
+      sliver: SliverToBoxAdapter(
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 15.w),
+          decoration: BoxDecoration(
+            color: ColorManager.containerColor,
+            borderRadius: BorderRadius.circular(12.r),
+          ),
+          child: DropdownButtonFormField<String>(
+            value: value,
+            items:
+                items.map((String item) {
+                  return DropdownMenuItem<String>(
+                    value: item,
+                    child: Text(
+                      item,
+                      style: TextStyle(color: ColorManager.textColor),
+                    ),
+                  );
+                }).toList(),
+            onChanged: onChanged,
+            isExpanded: true,
+            decoration: InputDecoration(
+              border: InputBorder.none,
+              hintText: hintText,
+              hintStyle: TextStyle(color: Colors.white70, fontSize: 16.sp),
+            ),
+            icon:  Icon(Icons.arrow_drop_down, color: Colors.white70),
+            dropdownColor: ColorManager.containerColor,
+            hint: Text(
+              hintText,
+              style: TextStyle(
+                color: ColorManager.textColor,
+                fontSize: 16.sp
+              ),
+            ),
+            style:  TextStyle(color: ColorManager.textColor, fontSize: 16.sp),
+          ),
         ),
-        icon:  Icon(Icons.arrow_drop_down, color: Colors.white70),
-        dropdownColor: ColorManager.containerColor,
-        style:  TextStyle(color: ColorManager.textColor, fontSize: 16),
       ),
     );
   }

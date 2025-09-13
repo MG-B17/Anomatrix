@@ -1,5 +1,6 @@
 import 'package:anomatrix/core/utils/strings/app_strings.dart';
 import 'package:anomatrix/core/utils/widgets/custom_app_bar.dart';
+import 'package:anomatrix/core/utils/widgets/error_widget.dart';
 import 'package:anomatrix/core/utils/widgets/loading_widget.dart';
 import 'package:anomatrix/features/dashboard/presentation/controller/cubit.dart';
 import 'package:anomatrix/features/dashboard/presentation/controller/state.dart';
@@ -47,7 +48,7 @@ class DashboardScreen extends StatelessWidget {
                 ),
                 SliverList(
                   delegate: SliverChildBuilderDelegate(
-                      childCount: 5,
+                      childCount:state.data.cameraStatus.length ,
                           (context,index)=>CameraStatus(
                             id:state.data.cameraStatus[index].id,
                             userName:state.data.cameraStatus[index].name,
@@ -56,6 +57,9 @@ class DashboardScreen extends StatelessWidget {
                 ),
               ],
             );
+          }
+          else if(state is GetDashboardFail){
+            return UnexpectedErrorWidget(message: state.message);
           }
           else{
             return SizedBox.shrink();

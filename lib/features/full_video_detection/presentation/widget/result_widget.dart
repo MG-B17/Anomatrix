@@ -13,7 +13,7 @@ class ResultWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding:EdgeInsets.symmetric(vertical: 10.h),
+      padding:EdgeInsets.symmetric(vertical: 8.h),
       child: Container(
         width: double.infinity,
         height: 78.h,

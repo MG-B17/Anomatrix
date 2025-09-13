@@ -13,6 +13,7 @@ class ProfileCubit extends Cubit<ProfileStates>{
   final UpdateUserDataUseCase updateUserDataUseCase;
 
   late UserDataEntity originalUserData ;
+  late UserDataEntity userData ;
 
   ProfileCubit({required this.getUserDataUseCase,required this.logOutUseCase,required this.updateUserDataUseCase}):super(ProfileInitialState());
 
@@ -24,6 +25,7 @@ class ProfileCubit extends Cubit<ProfileStates>{
     result.fold((failure)=>emit(GetProfileDataFail(errorMessage: failure.errorMessage)),(data) {
       emit(GetProfileDataSuccess(userData: data));
       originalUserData = data;
+      userData=data;
     });
   }
 
@@ -41,25 +43,36 @@ class ProfileCubit extends Cubit<ProfileStates>{
     required String role,
     required String imageUrl,
     required String phoneNumber,
-  })async
-  {
-    emit(LoadingUpdateProfile());
+  })
+  async {
     final UserDataEntity userDataEntity =UserDataEntity(image: imageUrl, role: role, name: name, email: email, phoneNumber: phoneNumber, company: company, location: location);
     final bool changeResult = profileCheckDataChanges(editedData: userDataEntity);
-    if(changeResult==false){
+    if(changeResult){
+      emit(LoadingUpdateProfile());
       final result = await updateUserDataUseCase(userData: userDataEntity);
       result.fold((failure)=>emit(UpdateProfileFail(errorMessage:failure.errorMessage)),(message){
         emit(UpdateProfileSuccess(message:message.values.first));
         getProfileData();
       });
     }else{
-      UpdateProfileFail(errorMessage:ErrorStrings.noDataChanges);
+      emit(UpdateProfileFail(errorMessage:ErrorStrings.noDataChanges));
     }
     
   }
 
 
   bool profileCheckDataChanges({required UserDataEntity editedData}){
-    return originalUserData == editedData;
+    if(
+        userData.name==editedData.name &&
+        userData.email==editedData.email &&
+        userData.location== editedData.location &&
+        userData.company== editedData.location&&
+        userData.phoneNumber == editedData.phoneNumber&&
+        userData.role==editedData.role
+    ){
+      return false;
+    }else{
+      return true;
+    }
   }
 }

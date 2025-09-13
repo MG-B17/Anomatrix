@@ -35,6 +35,10 @@ dependencies:
   dartz: ^0.10.1
   lottie: ^3.3.1
   equatable:
+  #Flutter plugin for selecting images from the Android and iOS image library, and taking new pictures with the camera
+  image_picker: ^1.2.0
+  #Flutter plugin for displaying inline video with other Flutter widgets on Android, iOS, macOS and web
+  video_player: ^2.10.0
 
 dev_dependencies:
   flutter_test:

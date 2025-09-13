@@ -30,7 +30,7 @@ class DioHelper {
     return await dio?.post(url,data: data,queryParameters:query,options:Options(headers:headers));
   }
 
- static Future putData ({required String url ,required Map<String,dynamic> data,Map<String,dynamic>? headers})async{
+ static Future putData ({required String url ,required  data,Map<String,dynamic>? headers})async{
     return await dio?.put(url,data: data,options: Options(headers:headers));
   }
 

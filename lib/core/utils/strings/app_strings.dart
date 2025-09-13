@@ -148,4 +148,8 @@ class AppStrings {
 
   static const String update ="Update";
 
+  static const String loadingVideoStatement = "Your video is being processed\nThis may take a moment.";
+
+  static const String detect ="Detect";
+
 }

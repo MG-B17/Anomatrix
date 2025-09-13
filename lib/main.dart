@@ -5,6 +5,7 @@ import 'package:anomatrix/core/helper/local_data_helper/cache_helper.dart';
 import 'package:anomatrix/core/helper/local_data_helper/local_data_keys.dart';
 import 'package:anomatrix/core/utils/variable/variables.dart';
 import 'package:anomatrix/features/auth/login/presentation/screen/login.dart';
+import 'package:anomatrix/features/full_video_detection/data/remote_data/upload_video_remote_data.dart';
 import 'package:anomatrix/features/home/presentation/home.dart';
 import 'package:anomatrix/features/onboarding/onboarding.dart';
 import 'package:flutter/material.dart';
@@ -18,6 +19,8 @@ void main()async{
 
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   DioHelper.initialDio();
+
+  UploadVideoRemoteData.initialDio();
   await init();
   Bloc.observer = MyBlocObserver();
 

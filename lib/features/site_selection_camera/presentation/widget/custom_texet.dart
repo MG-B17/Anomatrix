@@ -1,13 +1,14 @@
 import 'package:anomatrix/core/utils/color/color_manager.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class CustomTextFeild extends StatelessWidget {
+class SiteSelectionFormFiled extends StatelessWidget {
   final String hintText;
   final TextEditingController?controller;
   final bool isPassword;
   final TextInputType keyboardType;
-  const CustomTextFeild({
+  const SiteSelectionFormFiled({
     super.key,
     required this.hintText,
     this.controller,
@@ -23,19 +24,19 @@ class CustomTextFeild extends StatelessWidget {
       obscureText: isPassword,
       keyboardType: keyboardType,
       style: TextStyle(
-        color: ColorManager.textColor,fontSize: 16
+        color: ColorManager.textColor,fontSize: 16.sp
       ), decoration: InputDecoration(
       hintText: hintText,
-      hintStyle: TextStyle(color: Color(0xFFA1A1A1),fontSize: 16),
+      hintStyle: TextStyle(color: Color(0xFFA1A1A1),fontSize: 16.sp),
       fillColor: ColorManager.containerColor,
       filled: true  ,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(20.0),
+        borderRadius: BorderRadius.circular(17.r),
         borderSide: BorderSide.none,
       ),
       contentPadding: EdgeInsets.symmetric(
-        vertical: 14.0,
-            horizontal: 25,
+        vertical: 14.0.h,
+            horizontal: 25.w,
       )
     ),
 

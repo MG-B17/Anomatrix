@@ -1,7 +1,7 @@
 import 'package:anomatrix/core/utils/color/color_manager.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/utils/color/color_manager.dart';
 
 class SiteListItem extends StatelessWidget {
   final String title;
@@ -20,44 +20,43 @@ class SiteListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color backgroundColor = isSelected
-        ? ColorManager.strokeContainerColor.withOpacity(0.25)
-        : ColorManager.containerColor;
-
 
     final Border? border = isSelected
-        ? Border.all(color: ColorManager.strokeContainerColor, width: 2)
+        ? Border.all(color: ColorManager.strokeContainerColor, width: 2.w)
         : null;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 25),
-        decoration: BoxDecoration(
-          color:  ColorManager.containerColor,
-          border: border,
+    return Padding(
+      padding:EdgeInsets.symmetric(vertical: 10.h),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12.r),
+        child: Container(
+          padding:EdgeInsets.symmetric(horizontal: 20.w, vertical: 25.h),
+          decoration: BoxDecoration(
+            color:  ColorManager.containerColor,
+            border: border,
 
-          borderRadius: BorderRadius.circular(24),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              title,
-              style: TextStyle(
-                color: ColorManager.textColor,
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
+            borderRadius: BorderRadius.circular(24.r),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                title,
+                style: TextStyle(
+                  color: ColorManager.textColor,
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-            ),
-            Text(
-              subtitle,
-              style: const TextStyle(
-                color: Colors.white70,
-                fontSize: 14,
+              Text(
+                subtitle,
+                style:TextStyle(
+                  color: Colors.white70,
+                  fontSize: 14.sp,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

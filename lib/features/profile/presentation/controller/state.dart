@@ -45,3 +45,5 @@ class LogoutFail extends ProfileStates{
   LogoutFail({required this.errorMessage});
 }
 
+
+class UpdateData extends ProfileStates{}

@@ -8,6 +8,7 @@ import 'package:anomatrix/features/auth/controller/auth_states.dart';
 import 'package:anomatrix/features/auth/reset_password/presentation/screens/reset_password.dart';
 import 'package:anomatrix/features/auth/sing_up/presentation/screen/sing_up.dart';
 import 'package:anomatrix/features/home/presentation/home.dart';
+import 'package:anomatrix/features/site_selection_camera/presentation/screen/site_selection_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -33,7 +34,7 @@ class LoginForm extends StatelessWidget {
         if(state is LoginFail){
           showDialog(context: context, builder:(context)=>AppDialog(errorMessage: state.errorMessage));
         }if(state is LoginSuccessful){
-          PushNavigationAndRemove().navigation(context: context, screen:Home());
+          PushNavigationAndRemove().navigation(context: context, screen:SiteSelectionScreen());
         }
       },
       builder: (context,state){

@@ -43,3 +43,18 @@ class CameraDetailsFailure extends Failure{
   CameraDetailsFailure({required super.errorMessage});
 }
 
+class SiteSelectionFailure extends Failure{
+  SiteSelectionFailure({required super.errorMessage});
+}
+
+class VideoDetectionFailure extends Failure{
+  VideoDetectionFailure({required super.errorMessage});
+}
+
+class AddCameraFailure extends Failure{
+  AddCameraFailure({required super.errorMessage});
+}
+
+class LiveCameraFailure extends Failure{
+  LiveCameraFailure({required super.errorMessage});
+}
