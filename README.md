@@ -10,7 +10,6 @@
 ## 📱 Screenshot
 ![Image](https://github.com/user-attachments/assets/0d91cd99-b84b-426d-8fe9-bd1ec01a2e2c)
 ![Image](https://github.com/user-attachments/assets/ec3a22b7-fb80-44cb-a98f-662cdbdeef10)
-![Image](https://github.com/user-attachments/assets/d6590b4f-0096-4a43-8a97-f7e7d3fee389)
 ![Image](https://github.com/user-attachments/assets/a18d6114-c885-4fe2-b18e-9531f2976fe9)
 ![Image](https://github.com/user-attachments/assets/ec603790-5902-476a-9e40-229d328b92ff)
 
@@ -21,6 +20,9 @@
 ![Image](https://github.com/user-attachments/assets/90551e61-90a6-4e11-8e2a-211237761afb)
 ![Image](https://github.com/user-attachments/assets/0d9df62d-aa2a-4c81-acc2-cc6497e5cfc5)
 ![Image](https://github.com/user-attachments/assets/0ec68d43-6276-4837-a0ff-78d1ba0c28b6)
+
+![Image](https://github.com/user-attachments/assets/ec0e8b19-0e81-466f-9d18-30294b11c0b2)
+![Image](https://github.com/user-attachments/assets/920f24dd-3ada-4820-9192-1ff8235e5613)
 
 ![Image](https://github.com/user-attachments/assets/da04531d-f84b-4c89-bc30-9a2e0e0753e7)
 ![Image](https://github.com/user-attachments/assets/e2d3e709-6765-4951-9802-55dd76150adc)
