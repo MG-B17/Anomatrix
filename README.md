@@ -9,6 +9,19 @@ It automatically detects unusual activities such as theft, accidents, suspicious
 ## 🎦 Video Demonstration
 🎥 [Watch App Demo]()
 
+
+## Key Features:
+
+🎥 Live Camera Monitoring – Continuous AI-based surveillance to detect unusual events.
+
+⚠️ Real-Time Alerts – Immediate notifications when suspicious activity is detected.
+
+📤 Video Upload & Analysis – Users can upload recorded videos to be analyzed by the AI system.
+
+🤖 Smart Detection – Detects problems, thefts, accidents, or any abnormal behavior.
+
+📊 Reports & Insights – Provides analysis results to help users review events efficiently
+
 ## 📱 Screenshot
 ![Image](https://github.com/user-attachments/assets/0d91cd99-b84b-426d-8fe9-bd1ec01a2e2c)
 ![Image](https://github.com/user-attachments/assets/ec3a22b7-fb80-44cb-a98f-662cdbdeef10)
@@ -32,17 +45,6 @@ It automatically detects unusual activities such as theft, accidents, suspicious
 ![Image](https://github.com/user-attachments/assets/7b7abfd3-e45f-4674-89c1-51e7c5a4a46e)
 ![Image](https://github.com/user-attachments/assets/1848f84d-951e-47e0-bcb5-31c5c859c2cd)
 ![Image](https://github.com/user-attachments/assets/395fd03f-0961-4a4a-839f-0aaf36f3bc77)
-## 🚀 Features
-- Onboarding .
-- Sing up .
-- Login .
-- Rest password . 
-- Add site .
-- Add camera .
-- Home display live camera .
-- Full video detection .
-- Dashboard .
-- Profile .
 
 
 ## 🔨 Technologies Used
