@@ -2,6 +2,8 @@
 
 
 ## 📜 Description
+This project is an AI-powered surveillance application that monitors security cameras in real-time.
+It automatically detects unusual activities such as theft, accidents, suspicious movements, or anomalies, and instantly sends alerts/notifications to the user
 
 
 ## 🎦 Video Demonstration
