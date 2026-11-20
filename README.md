@@ -72,7 +72,7 @@ Follow these steps to set up the project locally:
 
 1. **Clone the Repository**
    ```bash
-   git clone https://github.com/MG-B17/Meal-Planner
+   git clone https://github.com/MG-B17/anomatrix.git
 2. Install Dependencies Run the following command to install all necessary Flutter dependencies:
    ```bash
    flutter pub get
